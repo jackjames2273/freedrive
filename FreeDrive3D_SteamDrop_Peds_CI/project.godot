@@ -1,0 +1,24 @@
+config_version=5
+
+[application]
+config/name="FreeDrive 3D — SteamDrop (Peds)"
+run/main_scene="res://scenes/_Boot.tscn"
+config/features=PackedStringArray("4.0", "GL Compatibility")
+config/icon="res://assets/icon.svg"
+
+[input]
+move_forward={"deadzone":0.5,"events":[{"type":"key","keycode":87},{"type":"key","keycode":16777232}]}
+move_back={"deadzone":0.5,"events":[{"type":"key","keycode":83},{"type":"key","keycode":16777234}]}
+move_left={"deadzone":0.5,"events":[{"type":"key","keycode":65},{"type":"key","keycode":16777231}]}
+move_right={"deadzone":0.5,"events":[{"type":"key","keycode":68},{"type":"key","keycode":16777233}]}
+sprint={"deadzone":0.5,"events":[{"type":"key","keycode":16777237}]}
+jump={"deadzone":0.5,"events":[{"type":"key","keycode":32}]}
+interact={"deadzone":0.5,"events":[{"type":"key","keycode":69}]}
+handbrake={"deadzone":0.5,"events":[{"type":"key","keycode":16777238}]}
+pause={"deadzone":0.5,"events":[{"type":"key","keycode":16777217}]}
+
+[physics]
+common/enable_physics_jitter_fix=true
+
+[rendering]
+renderer/rendering_method="gl_compatibility"

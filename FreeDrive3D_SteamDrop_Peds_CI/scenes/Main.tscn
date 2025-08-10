@@ -1,0 +1,32 @@
+[gd_scene load_steps=8 format=3]
+[ext_resource type="PackedScene" path="res://scenes/Player3D.tscn" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/Car3D.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/CameraRig.tscn" id="3"]
+[ext_resource type="Script" path="res://scripts/Game.gd" id="4"]
+[ext_resource type="PackedScene" path="res://scenes/UI.tscn" id="5"]
+[ext_resource type="Script" path="res://scripts/CityGenerator.gd" id="6"]
+[sub_resource type="Sky" id="1"]
+sky_top_color = Color(0.33, 0.52, 0.79, 1)
+sky_horizon_color = Color(0.66, 0.78, 0.92, 1)
+[sub_resource type="Environment" id="2"]
+background_mode = 2
+sky = SubResource("1")
+tonemap_mode = 3
+glow_enabled = true
+[node name="Main" type="Node3D"]
+script = ExtResource("4")
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("2")
+[node name="Sun" type="DirectionalLight3D" parent="."]
+shadow_enabled = true
+light_energy = 1.2
+rotation = Vector3(-0.6, 0.8, 0.0)
+[node name="City" type="Node3D" parent="."]
+script = ExtResource("6")
+[node name="Peds" type="Node3D" parent="."]
+[node name="Player" parent="." instance=ExtResource("1")]
+transform = Transform3D(Basis(), Vector3(0, 1.1, 0))
+[node name="Car" parent="." instance=ExtResource("2")]
+transform = Transform3D(Basis(), Vector3(6, 0.6, 4))
+[node name="CamRig" parent="." instance=ExtResource("3")]
+[node name="UI" parent="." instance=ExtResource("5")]
